@@ -20,9 +20,7 @@ double pi_bbp_sum_arg_part_mod(uint64_t k, uint64_t n, uint64_t d, uint64_t p);
 
 unsigned char pi_byte_at(unsigned int n) {
     double d = pi_bbp_sum(2u * n + 1u);
-    uint8_t h1 = fmod(d, 16);
-    uint8_t h2 = fmod(d * 16, 16);
-    return (uint8_t)((h1 << 4) | h2);
+    return (uint8_t)(d * 16);
 }
 
 double pi_bbp_sum_arg_part(double k, double n, double d) {
@@ -122,6 +120,11 @@ void pi_test_math(const char* what, char **args) {
 	if (!strcmp(what, "sum")) {
 		printf("sum(p = %s) = %g\n",
 			args[0], pi_bbp_sum(atoi(args[0]))
+		);
+	}
+	if (!strcmp(what, "byte_at")) {
+		printf("byte_at(p = %s) = %-2X\n",
+			args[0], pi_byte_at(atoi(args[0]))
 		);
 	}
 }
