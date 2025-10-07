@@ -43,7 +43,6 @@ int main(int argc, char **argv)
 	int start;
 	int thread_n;
 	int i;
-	/* pthread_t threads[MAX_THREADS]; */
 	struct shared_digits_buf_t T;
 	struct shared_counter_t C;
 	struct printer_args_t print_A;
@@ -66,13 +65,6 @@ int main(int argc, char **argv)
 	start = atoi(argv[1]);
 	thread_n = atoi(argv[2]);
 
-	/*
-	if (thread_n > MAX_THREADS) {
-		fprintf(stderr, "Too many threads. MAX_THREADS is %d\n", MAX_THREADS);
-		exit(1);
-	}
-	*/
-
 	printf("%-11s %d;\n", "Block Size:", BLOCK_SIZE);
 	printf("%-11s %d;\n", "Start:", start * BLOCK_SIZE);
 	printf("%-11s %d + 1;\n", "Threads:", thread_n);
@@ -91,13 +83,6 @@ int main(int argc, char **argv)
 		pthread_t th;
 		pthread_create(&th, NULL, calc_worker, &calc_A);
 	}
-
-	/*
-	pthread_create(&threads[0], NULL, printer_worker, &print_A);
-
-	for(i = 0; i < thread_n; ++i)
-		pthread_join(threads[i], &dummy_ret);
-	*/
 	
 	printer_worker(&print_A);	
 

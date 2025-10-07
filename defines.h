@@ -14,9 +14,6 @@
  */
 #define BLOCK_SIZE (65536)
 
-/* Can be changed arbitrarily  */
-/* #define MAX_THREADS 64      */
-
 #define assert(cond, code, err_str) {                                          \
 	if(!(cond)) {                                                              \
 		fprintf(stderr, "%s\n", err_str);                                      \
