@@ -106,7 +106,7 @@ void* printer_worker(void* Ap) {
 
 		/* If buffer is full, dump into a new file */
 		if (xcur >= BLOCK_SIZE) {
-			sprintf(path, "pi-search-%010d", current_block);
+			sprintf(path, "cmc-pi-%010d", current_block);
 		
 			printf("Block %d ok: writing on %s\n", current_block, path);
 

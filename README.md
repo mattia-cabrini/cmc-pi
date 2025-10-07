@@ -1,11 +1,11 @@
-# Pi-Search
+# CMC-PI
 
 A simple program to determine Pi digits in base 256.
 
 ## Synopsis
 
 ```bash
-pi-search <start block> <threads>
+cmc-pi <start block> <threads>
 ```
 
 ## Description
@@ -14,12 +14,12 @@ The program determines all Greek Pi digits and stores them into a series of file
 named:
 
 ```txt
-pi-search-0000000000
-pi-search-0000000001
-pi-search-0000000002
-pi-search-0000000003
-pi-search-0000000004
-pi-search-0000000005
+cmc-pi-0000000000
+cmc-pi-0000000001
+cmc-pi-0000000002
+cmc-pi-0000000003
+cmc-pi-0000000004
+cmc-pi-0000000005
 ...
 ```
 
@@ -35,7 +35,7 @@ lenght of an array with automatic storage duration.
 
 Tells what block to elaborate firstly. If block size is 2^16 and `start block`
 is 2 the first digit that is going to be determined is the digit #131072 and the
-first file to be printed will be `pi-search-0000000002`.
+first file to be printed will be `cmc-pi-0000000002`.
 
 #### Threads
 
