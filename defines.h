@@ -14,6 +14,8 @@
  */
 #define BLOCK_SIZE (65536)
 
+#define BYTES_AT_TIME 3
+
 #define assert(cond, code, err_str) {                                          \
 	if(!(cond)) {                                                              \
 		fprintf(stderr, "%s\n", err_str);                                      \

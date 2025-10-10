@@ -47,7 +47,6 @@ int main(int argc, char **argv)
 	struct shared_counter_t C;
 	struct printer_args_t print_A;
 	struct calc_args_t calc_A;
-	void *dummy_ret;
 
 #ifdef DEBUG
 	if(argc > 1 && !strcmp(argv[1], "test-math")) {
@@ -94,12 +93,11 @@ void* printer_worker(void* Ap) {
 	int current_block = A->start; /* Status and file name */
 
 	unsigned char X[BLOCK_SIZE]; /* Digits read when calling pop */
-	int xn = BLOCK_SIZE;         /* X length */
+	size_t xn = BLOCK_SIZE;      /* X length */
 	int xcur = 0;                /* Next buffer (X) position to write into */
 
 	char path[64]; /* File name */
 	FILE* fp;      /* File pointer */
-	int i;         /* Any use as iterator */
 
 	for(;;) {	
 		xcur = xcur + shared_digits_buf_pop(A->T, X + xcur, xn - xcur);
@@ -127,17 +125,31 @@ void* printer_worker(void* Ap) {
 void* calc_worker(void* Ap) {
 	calc_args_p A = Ap;
 	uint64_t next;
-	unsigned char x;
+	uint64_t x;
+	int cur;
+
+	assert(
+			BYTES_AT_TIME <= 8 && BYTES_AT_TIME > 0,
+			1, "BYTES_AT_TIME invalid"
+	);
 
 	for(;;) {
-		next = shared_counter_get(A->C);
-		x = pi_byte_at(next);
+		next = shared_counter_get(A->C, BYTES_AT_TIME);
+		x = pi_8bytes_at(next);
+		x >>= (8 - BYTES_AT_TIME) * 8;
 
 		if ((next & 0x7FF) == 0) {
-			printf("--> %ld\r", next);
+#ifdef __clang__
+			printf("--> %llu\r", next);
+#else
+			printf("--> %lu\r", next);
+#endif
 			fflush(stdout);
 		}
 
-		shared_digits_buf_put(A->T, next, x);
+		for(cur = BYTES_AT_TIME - 1; cur >= 0; --cur) {
+			shared_digits_buf_put(A->T, next+cur, x & 0xFF);
+			x >>= 8;
+		}
 	}
 }

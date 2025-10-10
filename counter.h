@@ -13,7 +13,7 @@ typedef struct shared_counter_t {
 	uint64_t count;
 }* shared_counter_p;
 
-extern void shared_counter_init(shared_counter_p, int count);
-extern uint64_t shared_counter_get(shared_counter_p);
+extern void shared_counter_init(shared_counter_p, uint64_t count);
+extern uint64_t shared_counter_get(shared_counter_p, int incr);
 
 #endif /* PI_SEARCH_COUNTER_H_INCLUDED */
